@@ -1,0 +1,22 @@
+cc_library_shared {
+    name: "libsdmutils",
+    defaults: ["display_defaults"],
+    vendor: true,
+    header_libs: [
+        "display_headers",
+        "qti_kernel_headers",
+    ],
+    shared_libs: ["libdisplaydebug"],
+    cflags: [
+        "-DLOG_TAG=\"SDM\"",
+        "-Wno-sign-conversion",
+        "-DUSE_GRALLOC1",
+    ],
+    srcs: [
+        "debug.cpp",
+        "rect.cpp",
+        "sys.cpp",
+        "formats.cpp",
+        "utils.cpp",
+    ],
+}
