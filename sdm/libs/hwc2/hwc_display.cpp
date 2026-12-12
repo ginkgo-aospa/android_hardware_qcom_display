@@ -1203,6 +1203,9 @@ HWC2::Error HWCDisplay::SetClientTarget(buffer_handle_t target, int32_t acquire_
   sdm_layer->frame_rate = std::min(current_refresh_rate_, HWCDisplay::GetThrottlingRefreshRate());
   client_target_->SetLayerSurfaceDamage(damage);
   int translated_dataspace = TranslateFromLegacyDataspace(dataspace);
+  if (client_target_->GetLayerDataspace() == HAL_DATASPACE_UNKNOWN) {
+    SetClientTargetDataSpace(translated_dataspace);
+  }
   if (client_target_->GetLayerDataspace() != translated_dataspace) {
     DLOGW("New Dataspace = %d not matching Dataspace from color mode = %d",
            translated_dataspace, client_target_->GetLayerDataspace());
